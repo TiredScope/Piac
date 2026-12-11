@@ -36,12 +36,12 @@ label_settings = SubResource("LabelSettings_j0i27")
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1909537330]
 layout_mode = 2
 
-[node name="temp" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=33412509]
+[node name="Temperature" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=33412509]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Temperatur"
 
-[node name="Icon" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=85383712]
+[node name="TGrade" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=85383712]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "°C"
@@ -49,12 +49,12 @@ text = "°C"
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=946384046]
 layout_mode = 2
 
-[node name="hum" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1270640377]
+[node name="Humidity" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1270640377]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Feuchtigkeit"
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=443533930]
+[node name="HPercent" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=443533930]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "%"
@@ -62,29 +62,29 @@ text = "%"
 [node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=733491144]
 layout_mode = 2
 
-[node name="press" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1343771127]
+[node name="Pressure" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1343771127]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Druck"
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=2022329996]
+[node name="PhPa" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=2022329996]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2033704342]
 layout_mode = 2
 
-[node name="wind" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=552615890]
+[node name="Wind" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=552615890]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Wind"
 
-[node name="Label3" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=821322426]
+[node name="WSpeed" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=821322426]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "km/h"
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1415904553]
+[node name="WDirection" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1415904553]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "direction"
