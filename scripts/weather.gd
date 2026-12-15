@@ -1,5 +1,15 @@
 extends Node
 
+@onready var _icon_text: Label = %WetterIcon # to be replaced with something else prob.
+@onready var _temp: Label = %TGrade
+@onready var _hum: Label = %HPercent
+@onready var _press: Label = %PhPa
+@onready var _wind_speed: Label = %WSpeed
+@onready var _wind_dir: Label = %WDirection
+@onready var _wind_arrow: TextureRect = %WArrow
+
+var curr_data : Dictionary = {}
+
 func _ready() -> void:
 	# Create an HTTP request node and connect its completion signal.
 	var time: Dictionary  = Time.get_time_dict_from_system()
@@ -11,16 +21,12 @@ func _ready() -> void:
 	http_request.request_completed.connect(self._http_request_completed)
 
 	# Perform a GET request. The URL below returns JSON as of writing.
-	#var error : Error = http_request.request("https://httpbin.org/get")
-	#if error != OK:
-	#	push_error("An error occurred in the HTTP request.")
-	#	print(error_string(error))
-	
+
 	# New Stuff
-	var error_2: Error = http_request.request("https://api.brightsky.dev/current_weather?lat=49.93&lon=11.58", )
-	if error_2 != OK:
+	var error: Error = http_request.request("https://api.brightsky.dev/current_weather?lat=49.93&lon=11.58", )
+	if error != OK:
 		push_error("An error occurred in the HTTP request.")
-		print(error_string(error_2))
+		print(error_string(error))
 
 # Called when the HTTP request is completed.
 func _http_request_completed(_result:int, _response_code:int, headers:PackedStringArray, body:PackedByteArray) -> void:
@@ -30,5 +36,5 @@ func _http_request_completed(_result:int, _response_code:int, headers:PackedStri
 
 	# Will print the user agent string used by the HTTPRequest node (as recognized by httpbin.org).
 	#print(response.headers["User-Agent"])
+	print(JSON.stringify(response, "\t"))
 	print(response["weather"]["temperature"])
-	

@@ -89,5 +89,5 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "direction"
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1679712039]
+[node name="WArrow" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1679712039]
 layout_mode = 2
