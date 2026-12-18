@@ -1,9 +1,13 @@
 extends Node
 
+const URL := "https://api.brightsky.dev/current_weather"
+@export var lat: float = 49.933
+@export var lon: float = 11.590
+
 @onready var _icon_text: Label = %WetterIcon # to be replaced with something else prob.
 @onready var _temp: Label = %TGrade
-@onready var _hum: Label = %HPercent
-@onready var _press: Label = %PhPa
+@onready var _hum: Label = %HPercent # nicht
+@onready var _press: Label = %PhPa # nicht statdessen cloudcover
 @onready var _wind_speed: Label = %WSpeed
 @onready var _wind_dir: Label = %WDirection
 @onready var _wind_arrow: TextureRect = %WArrow
@@ -23,7 +27,7 @@ func _ready() -> void:
 	# Perform a GET request. The URL below returns JSON as of writing.
 
 	# New Stuff
-	var error: Error = http_request.request("https://api.brightsky.dev/current_weather?lat=49.93&lon=11.58", )
+	var error: Error = http_request.request(_build_url())
 	if error != OK:
 		push_error("An error occurred in the HTTP request.")
 		print(error_string(error))
@@ -38,3 +42,7 @@ func _http_request_completed(_result:int, _response_code:int, headers:PackedStri
 	#print(response.headers["User-Agent"])
 	print(JSON.stringify(response, "\t"))
 	print(response["weather"]["temperature"])
+	print(_build_url())
+
+func _build_url() -> String:
+	return "%s?lat=%.4f&lon=%.4f" % [URL, lat, lon]
